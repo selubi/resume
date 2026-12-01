@@ -24,14 +24,13 @@
   title: "",
   author-position: left,
   personal-info-position: left,
-  pronouns: "",
   location: "",
   email: "",
   github: "",
   linkedin: "",
   phone: "",
   personal-site: "",
-  accent-color: "#000000",
+  accent-color: black,
   paper: "a4",
   author-font-size: 20pt,
   font-size: 10pt,
@@ -93,9 +92,6 @@
   // Only where lang-settings.box-compounds is set.
   show regex("[A-Za-z0-9]+(-[A-Za-z0-9]+)+"): it => if lang-settings.box-compounds { box(it) } else { it }
 
-  // Link styles
-  show link: underline
-
   // Small caps for section titles
   show heading.where(level: 2): it => [
     #pad(top: 0pt, bottom: -10pt, [#smallcaps(it.body)])
@@ -103,13 +99,8 @@
   ]
 
   // Accent Color Styling
-  show heading: set text(
-    fill: rgb(accent-color),
-  )
-
-  show link: set text(
-    fill: rgb(accent-color),
-  )
+  show heading: set text(fill: accent-color)
+  show link: it => underline(text(fill: accent-color, it))
 
   // Name will be aligned left, bold and big
   show heading.where(level: 1): it => [
@@ -125,10 +116,10 @@
   [= #(author)]
 
   // Personal Info Helper
-  let contact-item(value, prefix: "", link-type: "") = {
+  let contact-item(value, link-type: "") = {
     if value != "" {
       if link-type != "" {
-        link(link-type + value)[#(prefix + value)]
+        link(link-type + value, value)
       } else {
         value
       }
@@ -141,8 +132,7 @@
     align(personal-info-position)[
       #{
         let items = (
-          contact-item(pronouns),
-          contact-item(phone),
+          contact-item(phone, link-type: "tel:"),
           contact-item(location),
           contact-item(email, link-type: "mailto:"),
           contact-item(github, link-type: "https://"),

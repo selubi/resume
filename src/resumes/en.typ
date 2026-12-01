@@ -12,7 +12,7 @@
   github: "github.com/selubi",
   linkedin: "linkedin.com/in/selubi",
   lang: "en",
-  accent-color: "#14213D",
+  accent-color: rgb("#14213D"),
 )
 
 == Summary
