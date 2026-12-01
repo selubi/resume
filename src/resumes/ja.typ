@@ -6,8 +6,8 @@
   // Your name: the big heading at the top, and the PDF's Author field
   author: "Gregorius Bryan",
   // Title metadata for the PDF, and on the footer (defaults to "<author>'s Resume")
-  title: "Gregorius Bryan's Resume",
-  location: "Tokyo, Japan",
+  title: "Gregorius Bryanの職務経歴書",
+  location: "首都圏、日本",
   email: "gregorius.bryan@selubi.tech",
   github: "github.com/selubi",
   linkedin: "linkedin.com/in/selubi",
@@ -15,154 +15,156 @@
   accent-color: "#14213D",
 )
 
-== Summary
-テスト
-// Trilingual (JLPT N1/990 TOEIC) Seniorテスト Platform \& Infrastructure Engineer with a track record of accelerated promotion, specializing in the architecture of developer platforms and infrastructure at massive scale.
+== 概要
 
-// Proven track record of resolving organizational deadlocks by decoupling software runtimes from infrastructure, unblocking global OS migrations for 4,000+ developers and managing 60,000+ server fleets.
+大規模な開発者向けプラットフォームおよびインフラを専門とする、シニア プラットフォーム＆インフラエンジニアです。日・英・インドネシア語のトリリンガル（TOEIC 990 / JLPT N1）であり、実力評価による早期のシニアポジション昇格を果たしました。
 
-// Highly proficient in Python ecosystem management at scale and infrastructure automation.
-// Combines hands-on engineering expertise with the ability to manage complex stakeholders in cross-cultural global teams.
+実績として、4,000名以上の開発者が関与する環境において、ソフトウェアの実行環境をインフラから分離（デカップリング）し、技術的ボトルネックを解消することでグローバル規模のOS移行を推進しました。さらに、インフラ管理の領域では、6万台規模のサーバー群の運用および自動化を牽引した経験を持っています。
 
-// == Work Experience
+大規模環境におけるPythonエコシステムの管理およびインフラ自動化について、深い知見を持っています。ハンズオンでの高度な技術力と、多様な文化が交差するグローバルチームにおいて、利害が複雑に絡むステークホルダーを巻き込み、プロジェクトを推進する能力を強みとしています。
 
-// #institution(
-//   institution: "Woven by Toyota",
-//   location: "Tokyo, Japan",
-// )\
-// #role(
-//   role: "Platform Engineer (Contract)",
-//   dates: [2026/01 -- Present],
-// )
-// - Architected a Python interpreter resolution policy for 4,000+ developers across multiple Toyota group companies working within heterogeneous monorepos (Bazel, Poetry, ad-hoc scripts) in the AD/ADAS domain. Enforced this by implementing a sane-default resolution layer that decoupled Python from OS upgrade lifecycles to unblock global OS migrations with minimal developer disruption.
+== 職歴
 
-// #institution(
-//   institution: "Rakuten Group, Inc.",
-//   location: "Tokyo, Japan",
-// )\
-// #role(
-//   role: "Senior Infrastructure Engineer",
-//   dates: [2026/01],
-// )
-// - Selected for merit-based promotion to Grade A (P4 / Senior Level) following the 2025 year-end performance review in recognition of leadership in the hardware lab and decommissioning projects.
+#institution(
+  institution: "ウーブン・バイ・トヨタ株式会社",
+  location: "東京、日本",
+)\
+#role(
+  role: "プラットフォームエンジニア（派遣）",
+  dates: [2026/01 -- 現在],
+)
+- AD/ADAS領域において、トヨタグループ各社を横断する4,000名超の開発者が利用する異種混在のモノレポ環境（Bazel、Poetry、独自スクリプト等）に対し、標準化されたPythonインタープリタ決定ポリシーを策定。共通のインタープリタ呼び出し基盤を実装して同ポリシーをシステムに組み込むことで、Pythonの実行環境をOSのライフサイクルから切り離し、開発者への影響を最小限に抑えつつグローバル規模のOSアップグレードのブロッカーを解消。
 
-
-// #role(
-//   role: "Infrastructure Engineer",
-//   dates: [2025/01 -- 2025/12],
-// )
-// - Spearheaded the 0 to 1 development of an isolated hardware lab for pre-purchase benchmarking. Succeeded the project's Principal Engineer as Lead Designer and Owner, taking full responsibility for architectural evolution, procurement strategy, and automated testing.
-// - Architected and implemented an end-to-end standardized server decommissioning workflow adopted as the current organizational standard. Retired 5,000+ legacy servers saving millions of yen monthly and mentored a successor to ensure long-term operational continuity.
-// - Served as a co-owner of a 200k+ line Python/Config internal automation framework, leading its maintenance and continuous feature enhancement. Iteratively identified and resolved systemic bottlenecks through root-cause analysis (RCA) of complex failures, optimizing operational processes for multiple global departments.
-
-// #role(
-//   role: "Associate Infrastructure Engineer",
-//   dates: [2023/04 -- 2024/12],
-// )
-// - Engineered and improved various automation pipelines (Python, Bash, Jenkins) to streamline the provisioning and configuration management (Chef Infra) of a 60,000+ server global Bare-Metal-as-a-Service (BMaaS) platform.
-// - Refactored the Python-based Chef cookbook delivery system to eliminate race conditions and non-deterministic behavior; reduced daily synchronization time by 12x (6h → 30m) while ensuring data integrity within each environment boundary.
-// - Significantly contributed to reducing server provisioning error rates from 30% to 10% by engineering automated firmware upgrades and hardware/network health-check workflows, markedly improving deployment reliability.
+#institution(
+  institution: "楽天グループ株式会社",
+  location: "東京、日本",
+)\
+#role(
+  role: "シニアインフラエンジニア",
+  dates: [2026/01],
+)
+- ハードウェア検証ラボの構築および大規模サーバー廃棄プロジェクトを主導した実績が評価され、シニアポジション（Grade A / P4）へ早期昇格を達成。
 
 
-// == Education
+#role(
+  role: "インフラエンジニア",
+  dates: [2025/01 -- 2025/12],
+)
+- 購買前ベンチマーク用の独立したハードウェア検証ラボをゼロから構築。プリンシパルエンジニアよりプロジェクトオーナーを継承し、設計の進化から調達戦略、自動テスト実装までを一貫して担当。
+- 組織標準となるサーバー廃棄のワークフローをEnd-to-End設計・実装。5,000台超の老朽化サーバー退役により月間数百万円規模のコスト削減を実現。後任へのメンタリングを通じ、持続可能な運用体制を確立。
+- 20万行超のコード（Python/設定ファイル）で構成される社内自動化基盤の共同オーナーとして、運用保守および継続的な機能改善を主導。複雑なインフラ障害の根本原因分析（RCA）を通じて課題の特定と改善を繰り返し、多部署にわたる運用プロセスの最適化に貢献。
 
-// #institution(
-//   institution: "Kwansei Gakuin University",
-//   location: "Hyogo, Japan",
-// )\
-// #role(
-//   role: "Bachelor of Engineering in Computer Science and Engineering",
-//   dates: [2019/04 -- 2023/03],
-// )
-// - Highest GPA in major (3.88/4.0), full curriculum completed in Japanese as a non-native speaker
-// - Recipient of multiple merit-based, non-repayable scholarships covering tuition and monthly living stipend (see Honors & Awards)
-// - First-author research publication as an undergraduate (see Publications)
-// - Extracurricular Activities: Culture Festival Preparation Committee, Projection Mapping Club
+#role(
+  role: "アソシエイトインフラエンジニア",
+  dates: [2023/04 -- 2024/12],
+)
+- 6万台規模のグローバルなベアメタル・アズ・ア・サービス（BMaaS）プラットフォームにおいて、Python/Bash/Jenkinsを用いた多岐にわたる自動化パイプラインを構築・改善。大規模環境におけるサーバープロビジョニングと構成管理（Chef Infra）のワークフローを効率化。
+- Python製Chef配信システムをリファクタリングし、競合状態の非決定的な挙動を排除。各環境境界内の整合性を担保し、日次同期時間を12分の1（6時間から30分）へ短縮。
+- ファームウェア更新およびハード・ネットワークのヘルスチェックを自動化。プロビジョニングエラー率の30%から10%への低減に大きく寄与し、デプロイの信頼性向上に貢献。
 
-// == Skills
+#institution(
+  institution: "株式会社マネーフォワード",
+  location: "リモート、日本",
+)\
+#role(
+  role: "バックエンドエンジニア（インターン）",
+  dates: [2022/04 -- 2022/05],
+)
+- Goマイクロサービスにおけるカスケード障害の防止を強化するために、サーキットブレーカーを開発。
 
-// - *Languages:* English (Near-Native / TOEFL iBT 108), Japanese (Near-Native / JLPT N1), Indonesian (Native)
 
-// - *Systems & Infrastructure:* Linux, Bare-Metal-as-a-Service (BMaaS), End-to-End Server Management (Physical & Logical), On-premise Private Cloud.
+== 学歴
 
-// - *Platform & DevOps:* Bazel, Nix, Chef Infra, Ansible, Jenkins, GitHub Actions, Docker, Developer Tooling.
+#institution(
+  institution: "関西学院大学",
+  location: "兵庫、日本",
+)\
+#role(
+  role: "工学（情報）",
+  dates: [2019/04 -- 2023/03],
+)
+- GPA 3.88, 学科内成績最優秀者
+- 研究分野: 自然言語処理モデル学習用のコードスイッチングデータ生成
+- 課外活動: 大学祭総部, プロジェクションマッピング
 
-// - *Programming Languages:* Python, Bash, Go, Ruby, C++.
+== スキルセット
 
-// == Certifications
-// #certification(
-//   name: "Dante Certification level 3",
-//   date: [2025/01],
-//   issuer: "Audinate",
-// )
+- *言語:* インドネシア語（母国語）、英語（ネイティブレベル / TOEIC 990）、日本語（ネイティブレベル / JLPT N1）
 
-// #certification(
-//   name: "AWS Certified Solutions Architect - Associate",
-//   date: [2024/03],
-//   issuer: "Amazon Web Services (AWS)",
-// )
+- *システム＆インフラ:* Linux (RHEL/Debian)、Bare-Metal-as-a-Service (BMaaS)、サーバーの物理・論理一元管理、オンプレミス・プライベートクラウド
 
-// #certification(
-//   name: "Applied Information Technology Engineer Examination",
-//   date: [2022/12],
-//   issuer: "IPA",
-// )
+- *プラットフォーム＆DevOps:* Bazel、Chef Infra、Ansible、Jenkins、GitHub Actions、Docker、開発者向けツール群
 
-// #certification(
-//   name: "TOEIC L&R 990 Points (Perfect Score)",
-//   date: [2021/11],
-//   issuer: "ETS",
-// )
+- *プログラミング言語:* Python、Bash、Go、Ruby、C++
 
-// #certification(
-//   name: "Fundamental Information Technology Engineer Examination",
-//   date: [2021/03],
-//   issuer: "IPA",
-// )
+== 資格
+#certification(
+  name: "AWS Certified Solutions Architect - Associate",
+  date: [2024/03],
+  issuer: "Amazon Web Services (AWS)",
+)
 
-// #certification(
-//   name: "Japanese-Language Proficiency Test N1",
-//   date: [2019/01],
-//   issuer: "JEES",
-// )
+#certification(
+  name: "応用情報技術者試験",
+  date: [2022/12],
+  issuer: "情報処理推進機構",
+)
 
-// #certification(
-//   name: "TOEFL iBT 108 Points",
-//   date: [2019/01],
-//   issuer: "ETS",
-// )
+#certification(
+  name: "TOEIC L&R 満点 (990 点)",
+  date: [2021/11],
+  issuer: "ETS",
+)
 
-// == Publications
-// #institution(
-//   institution: "The 20th Annual Workshop of the Australasian Language Technology Association",
-//   location: "Adelaide, Australia",
-// )\
-// #role(
-//   role: "Generating Code-Switched Text from Monolingual Text with Dependency Tree",
-//   dates: [2022/12],
-// )
+#certification(
+  name: "基本情報技術者試験",
+  date: [2021/03],
+  issuer: "情報処理推進機構",
+)
 
-// == Honors & Awards
-// #certification(
-//   name: "Scholarship for Self-Supporting Students",
-//   date: [2019 -- 2023],
-//   issuer: "Sato Yo International Scholarship Foundation (SISF)",
-// )
+#certification(
+  name: "日本語能力試験一級 (N1)",
+  date: [2019/01],
+  issuer: "JEES",
+)
 
-// #certification(
-//   name: "Scholarship for highest GPA in academic year",
-//   date: [2020 -- 2022],
-//   issuer: "Kwansei Gakuin University",
-// )
+#certification(
+  name: "TOEFL iBT (108 点)",
+  date: [2019/01],
+  issuer: "ETS",
+)
 
-// #certification(
-//   name: "Alumni award for highest GPA in major",
-//   date: [2023],
-//   issuer: "Kwansei Gakuin University",
-// )
+== 学術論文
+#institution(
+  institution: "The 20th Annual Workshop of the Australasian Language Technology Association",
+  location: "アデレード、オーストラリア",
+)\
+#role(
+  role: "Generating Code-Switched Text from Monolingual Text with Dependency Tree",
+  dates: [2022/12],
+)
 
-// == Other Experience
-// - Competitive Programming (Green rank at AtCoder, in C++).
-// - Dante Certified Level 3, hobbyist for audio equipment and AVoIP routing.
-// - AI Program Teaching Assistant: Facilitated student on preparing development environments and understanding API architecture.
-// - Mathematics Instructor for a class of international students preparing for university entrance exams (30 people).
+== 受賞履歴
+#certification(
+  name: "私費留学生奨学金",
+  date: [2019 -- 2023],
+  issuer: "佐藤陽国際奨学財団",
+)
+
+#certification(
+  name: "産学合同育英奨学金",
+  date: [2020 -- 2022],
+  issuer: "関西学院大学",
+)
+
+#certification(
+  name: "関西学院大学理工学部同窓会奨励賞",
+  date: [2023],
+  issuer: "関西学院大学",
+)
+
+== 経験（その他）
+- 競技プログラミング (AtCoder 緑色, C++を使用).
+- Dante Certified Level 3認定。趣味として音響機器やAVoIPを用いたネットワーク構築を実践。
+- AI活用人材育成プログラムスタディアシスタント: 学生にクライアントサーバーAPIアーキテクチャと仮想環境の指導
+- 留学生向け学受験準備の数学口座を担当（30名程度）
