@@ -9,7 +9,7 @@
 // Deletions:
 // - Mentions of orcid, and therefore the need to import science icon pack
 // - Two by two component is dropped in favor of one by two joined with linebreaks
-// - Simplifaction of section components primitives. Theres only #institution, #role, and #certification now
+// - Simplification of section components primitives. Theres only #institution, #role, and #certification now
 
 
 #let inline-separator = "  |  "
@@ -77,7 +77,7 @@
     hyphenate: false,
   )
 
-  // Reccomended to have 0.5in margin on all sides
+  // Reccommended to have 0.5in margin on all sides
   set page(
     margin: 0.5in,
     paper: paper,
