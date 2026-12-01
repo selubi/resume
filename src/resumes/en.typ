@@ -91,7 +91,7 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 
 == Certifications
 #certification(
-  name: "Dante Certification level 3",
+  name: "Dante Certification Level 3",
   date: [2025/01],
   issuer: "Audinate",
 )
