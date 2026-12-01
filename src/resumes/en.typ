@@ -1,4 +1,5 @@
 // src/resumes/en.typ
+// Content © Gregorius Bryan. All rights reserved. Not covered by the repository's MIT license.
 
 #import "/src/lib/selu-cv.typ": *
 
