@@ -73,6 +73,12 @@ TYPST_COMPILE_FLAGS := --root $(REPO_ROOT) --pdf-standard ua-1 --font-path $(TYP
 
 HARPER_DICT ?= $(REPO_ROOT)/.harper-dictionary.txt
 
+# Extra harper-cli flags per resume language (the resume's file name, e.g. ja for ja.typ).
+# Every resume needs a line here, even an empty one: --warn-undefined-variables flags a missing one.
+HARPER_FLAGS_en :=
+# 、 is the correct Japanese comma, but CommaFixes reports it as an English error.
+HARPER_FLAGS_ja := --ignore CommaFixes
+
 # ===== HIGH LEVEL TARGETS =====
 .PHONY: all
 all: compile check package
@@ -123,7 +129,7 @@ lint: $(RESUME_LINTS)
 # A .lint file exists only if linting passed. Its content doesn't matter.
 # Its existence and timestamp let make skip re-linting unchanged documents, so it's a real file, not phony.
 $(RESUME_LINTS): $(BUILD_DIR)/%.lint: $(BUILD_DIR)/%.txt $(HARPER_DICT) $(ENV_PREREQS)
-	$(HARPER_CLI) lint --user-dict-path $(HARPER_DICT) $< 2>&1 | tee $@
+	$(HARPER_CLI) lint --user-dict-path $(HARPER_DICT) $(HARPER_FLAGS_$(notdir $*)) $< 2>&1 | tee $@
 
 # ==== package
 .PHONY: package
