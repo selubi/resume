@@ -1,222 +1,67 @@
-## Overview
+# selubi/resume
 
-This is the source code repository for my personal CV (affectionately called as Selu-CV). It is made using TeX and based on the awesome template, [Awesome-CV](https://github.com/posquit0/Awesome-CV).
+Source code for my ~~slightly overengineered~~ resume with production software-grade devops treatment.
 
-A lot of modifications to the original template is made due to personal taste, and Japanese compability (porting anything to CJK in general breaks a lot of things).
-More at [customization](#customization).
+The live resume, built and deployed from this repo:
 
-## Where can I get the PDF?
+- English - <https://resume.selubi.tech/en>
+- 日本語 - <https://resume.selubi.tech/ja>
 
-- English - https://public.selubi.tech/personal/resume-english.pdf
-- 日本語 - https://public.selubi.tech/personal/resume-japanese.pdf
+## Features
 
-## Background for this project
+- **Resume-as-code** written in [Typst](https://typst.app/). Based on the [`basic-resume` template](https://typst.app/universe/package/basic-resume) but heavily modified.
+- **Bilingual resume** in English and Japanese, each with its own typography.
+- **Accessible PDFs** built to the PDF/UA-1 standard, so screen readers and parsers get properly tagged structure.
+- **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Local and CI use the exact same environment, no more "works on my machine".
+- **A proper [`Makefile`](./Makefile) build system.** Incremental, parallel and fast. A clean build of both resumes takes ~1 second. Linting is part of the build, and any warning or lint error fails it.
+- **ATS-like check.** Built PDFs are extracted to text with [`pdftotext`](https://poppler.freedesktop.org/), and [`harper`](https://github.com/Automattic/harper) grammar-lints that extracted text, not the source.
+- **Fast CI** that builds and checks every PR and deploys on merge to `main`. A check run takes ~1.5 min.
+- **Deployed to Cloudflare** with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). Short URLs that always serve the latest version, and downloads save with a proper file name. Blazing fast edge delivery.
 
-A lot of the times, when someone asks for your CV, you need to recreate it from scratch. This involves getting different templates (often from subscription sites which you already forget because you did it several years ago when you needed it last time).
+## But why?
 
-I'm basically trying to kill a lot of birds in one stone with this project:
+I'm tired of resume builder sites. You forget which one you used last time, and they all want a subscription. And no, I refuse Word resumes. I want a reproducible resume I can reliably maintain for years, ideally my whole working life.
 
-- It serves as my personal CV, I will always have a CV ready and I can update it anytime easily since its in plain `tex`.
-- It also serves as a technical skill showcase.
+It is also an unusually good devops showcase. Devops is especially hard to showcase because it is "everything that supports the product". Here, the product is a resume, and everyone knows what a resume is. Everything else (deployment, environment, testing) is devops/platform/infra, whatever you wanna call it.
 
-## Deployment
+Everybody claims their resume template is "ATS-friendly". I tried to pin that down and turn it into a check. The resume must extract cleanly to plain text, and that text must pass a grammar lint, or the build fails.
 
-"But wait, its just a resume not an app, what do you mean by deploying a resume?"
+## Development Guide
 
-No, "deployment" doesn't mean automatically sending the resume to recruiters (although that could be fun).
+### Environment Setup
 
-Deployment here means every time this repo changes, we automatically re-build and re-upload the PDF to the link on [where can i get the pdf](#where-can-i-get-the-pdf).
+1. (Once per machine) Install [Nix (Determinate Nix is recommended)](https://determinate.systems/install/), [devenv](https://devenv.sh/getting-started/) and [direnv](https://direnv.net/docs/installation.html) (including its [shell hook](https://direnv.net/docs/hook.html)).
 
-Deployment is done automatically via [`.github/workflows/build_and_upload_pdf.yaml`](.github/workflows/build_and_upload_pdf.yaml) if any changes on `**/*.tex` or `**/*.cls` is pushed to main branch.
+2. (Once per clone) The first run downloads the whole toolchain and may take a few minutes.
 
-At a high level:
+    ```bash
+    direnv allow
+    ```
 
-1. Any `*.tex` file on the repository root is compiled to pdf with the same steps as [compiling to pdf](#compiling-to-pdf).
-2. PDFs generated from step 1 is automatically uploaded to a bucket.
+Done. Run `make` to check that the environment works. It should build the project.
 
-For those who are interested I'm using [Cloudflare R2](https://www.cloudflare.com/developer-platform/r2/) via [Wrangler](https://developers.cloudflare.com/workers/wrangler/).
+Without direnv, run `devenv shell` every session instead of step 2. Everything works except `make watch`, which needs direnv.
 
-## Development guide
+### Make Targets
 
-### Editing on local machine
+| Command        | What it does                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `make`         | Compile, lint and package every resume into `dist/`. [`Build`](.github/workflows/build.yaml) CI runs this.          |
+| `make watch`   | Rerun `make` on every file change, each time in a freshly loaded environment. Runs until you stop it with `Ctrl+C`. |
+| `make clean`   | Delete `out/` and `dist/`.                                                                                          |
+| `make rebuild` | `make clean`, then `make`.                                                                                          |
+| `make deploy`  | `make`, then deploy `dist/` with wrangler. [`Deploy`](.github/workflows/deploy.yaml) CI runs this.                  |
 
-This repository is setup to be edited via devcontainers. Just launch devcontainers with vscode with the settings in `.devcontainer`
+### Project Layout
 
-### Compiling to PDF
-
-Run the command below
-
-```
-make pdf <yourtexfile.tex>
-```
-
-It will compile the tex file provided with `latexmk (XeLaTeX)`. This is aligned with the default recipe specified in `latex-workshop.latex.recipe.default` the container.
+- [`src/resumes/`](src/resumes/) - the resume content, one `.typ` file per language.
+- [`src/lib/selu-cv.typ`](src/lib/selu-cv.typ) - the template.
+- [`src/static/`](src/static/) - redirects and headers for Cloudflare. Copied directly to `dist/` on every build.
+- [`.harper-dictionary.txt`](.harper-dictionary.txt) - words the lint should accept, such as names.
+- `out/` and `dist/` - build output, git-ignored. `out/` holds intermediate files (PDFs, extracted text, lint results), and `dist/` is exactly what gets deployed. `dist/` only updates when the lint passes, so preview the PDFs at `out/resumes/*.pdf` while editing.
 
 ## License
 
-The template itself (code, formatting, structure) in this repository is licensed under MIT License.
-However, please note that the personal data included in the resume is not covered under this license.
-You are free to modify the template for your own use, but do not distribute the personal information contained in the original document.
+Everything in this repository is licensed under [MIT](LICENSE), except the resume content. The files in [`src/resumes/`](src/resumes/) and the PDFs built from them are © Gregorius Bryan, all rights reserved.
 
-## Customization
-
-Below are the list of customization I did against the original `awesome-cv`.
-
-### Paragraph allowed job description
-
-Original:
-
-```tex
-% Define an environment for cvitems(for cventry)
-\newenvironment{cvitems}{%
-  \vspace{-4.0mm}
-  \begin{justify}
-  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
-    \setlength{\parskip}{0pt}
-    \renewcommand{\labelitemi}{\bullet}
-}{%
-  \end{itemize}
-  \end{justify}
-  \vspace{-4.0mm}
-}
-```
-
-Modified:
-
-```tex
-% Bullet points to be used within cvitems and cvjobdesc
-\newenvironment{cvbullets}{%
-  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
-    \setlength{\parskip}{0pt}
-    \renewcommand{\labelitemi}{\bullet}
-}{%
-  \end{itemize}
-}
-
-% This is basically cvitems without the itemize
-\newenvironment{cvjobdesc}{%
-  \vspace{-4.0mm}
-  \begin{justify}
-}{%
-  \end{justify}
-  \vspace{-4.0mm}
-}
-
-% Define an environment for cvitems(for cventry) (backwards-compatible with original awesome-cv)
-\newenvironment{cvitems}{%
-  \begin{cvjobdesc}
-  \begin{cvbullets}
-}{%
-  \end{cvbullets}
-  \end{cvjobdesc}
-}
-```
-
-Basically I decoupled the section formatting part and itemize part of `cvitems` to `cvjobdesc` and `cvbullets` but kept the `cvitems` as original for backward compatibility.
-
-### Languages in header
-
-Added the below snippet to include languages spoken in header.
-
-```tex
-%-------------------------------------------------------------------------------
-%                Commands for personal information
-%-------------------------------------------------------------------------------
-
-...
-
-
-% Defines writer's languages (optional)
-% Usage: \languages{<languages>}
-\newcommand*{\languages}[1]{\def\@languages{#1}}
-
-...
-
-%-------------------------------------------------------------------------------
-%                Commands for elements of CV structure
-%-------------------------------------------------------------------------------
-% Under makecvheader
-    \ifthenelse{\isundefined{\@languages}}%
-    {}%
-    {%
-        \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-        \faLanguage\acvHeaderIconSep\@languages%
-    }%
-```
-
-### Spaces between section is changed to 2.5mm
-
-```tex
-%-------------------------------------------------------------------------------
-%                Commands for extra
-%-------------------------------------------------------------------------------
-
-...
-
-\newcommand{\acvSectionTopSkip}{2.5mm}
-```
-
-### Noto fonts usage
-
-I installed noto fonts with `apt` within the `.devcontainer` and modified header to be Noto Sans.
-
-```tex
-\newfontfamily\headerfont[
-  UprightFont=*-Regular,
-  ItalicFont=*-Italic,
-  BoldFont=*-Bold,
-  BoldItalicFont=*-BoldItalic,
-]{NotoSans}
-
-\newfontfamily\headerfontlight[
-  UprightFont=*-Thin,
-  ItalicFont=*-ThinItalic,
-  BoldFont=*-Medium,
-  BoldItalicFont=*-MediumItalic,
-]{NotoSans}
-```
-
-### Japanese language support added
-
-```tex
-%-------------------------------------------------------------------------------
-%                Handle Japanese Characters
-%-------------------------------------------------------------------------------
-% See https://ja.overleaf.com/learn/latex/Japanese#Using_Google_Noto_fonts for more details
-\RequirePackage{xeCJK}
-\setCJKmainfont{Noto Sans CJK JP}
-\setCJKsansfont{Noto Sans CJK JP}
-\setCJKmonofont{Noto Sans Mono CJK JP}
-```
-
-### Removed section coloring
-
-Deleted the below section on `selu-cv.cls` as it raises an error if section title is less than 3 characters,
-which is a normal occurence in Japanese Language.
-
-```tex
-% Boolean value to switch section color highlighting
-\newbool{acvSectionColorHighlight}
-\setbool{acvSectionColorHighlight}{true}
-
-% Awesome section color
-\def\@sectioncolor#1#2#3{%
-  \ifbool{acvSectionColorHighlight}{{\color{awesome}#1#2#3}}{#1#2#3}%
-}
-```
-
-Naturally, I also removed any mention of `@sectioncolor` in `selu-cv.cls` and I also remove this part on each `.tex`
-
-```tex
-% Set false if you don't want to highlight section with awesome color
-\setbool{acvSectionColorHighlight}{true}
-```
-
-### Remove different styling of first name and last name
-
-The concept of first name and last name doesn't apply to my name anyway.
-
-```tex
-\newcommand*{\headerfirstnamestyle}[1]{{\fontsize{32pt}{1em}\headerfont\bfseries\color{text} #1}}
-\newcommand*{\headerlastnamestyle}[1]{{\fontsize{32pt}{1em}\headerfont\bfseries\color{text} #1}}
-```
+Feel free to use the template and build setup for your own resume. Just replace the content with yours. A link back to this repo is appreciated, but not required.
