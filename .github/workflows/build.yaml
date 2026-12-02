@@ -1,0 +1,28 @@
+# .github/workflows/build.yaml
+# Builds, checks and packages every resume on each pull request.
+# Based on the devenv GitHub Actions guide: https://devenv.sh/integrations/github-actions/
+
+name: Build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v32
+      - uses: cachix/cachix-action@v17
+        with:
+          name: devenv
+      - name: Install devenv.sh
+        run: nix profile add nixpkgs#devenv
+
+      - name: Build, check and package
+        run: devenv shell make
