@@ -1,11 +1,13 @@
 # .harper-dictionary.txt
 ADAS
-Audinate
+Arene
 AtCoder
+Audinate
 AVoIP
 Bazel
 BMaaS
 devenv
+eMudhra
 ETS
 Gakuin
 Gregorius
@@ -17,6 +19,7 @@ Kwansei
 OS
 P4
 pdftotext
+pyenv
 Rakuten
 Sato
 selubi
