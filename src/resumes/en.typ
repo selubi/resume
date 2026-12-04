@@ -50,24 +50,24 @@ Combines hands-on engineering expertise with the ability to manage complex stake
   role: "Senior Infrastructure Engineer",
   dates: [2026/01],
 )
-- Selected for merit-based promotion to Grade A (P4 / Senior Level) following the 2025 year-end performance review in recognition of leadership in the hardware lab and decommissioning projects.
+- Promoted to Senior in the 2025 year-end review cycle, during the notice period, in recognition of leading the hardware lab and server decommissioning projects.
 
 
 #role(
   role: "Infrastructure Engineer",
   dates: [2025/01 -- 2025/12],
 )
-- Spearheaded the 0 to 1 development of an isolated hardware lab for pre-purchase benchmarking. Succeeded the project's Principal Engineer as Lead Designer and Owner, taking full responsibility for architectural evolution, procurement strategy, and automated testing.
-- Architected and implemented an end-to-end standardized server decommissioning workflow adopted as the current organizational standard. Retired 5,000+ legacy servers saving millions of yen monthly and mentored a successor to ensure long-term operational continuity.
-- Served as a co-owner of a 200k+ line Python internal automation framework, leading its maintenance and continuous feature enhancement. Iteratively identified and resolved systemic bottlenecks through root-cause analysis (RCA) of complex failures, optimizing operational processes for multiple global departments.
+- Built an isolated hardware lab for pre-purchase benchmarking from scratch. Took over as lead designer and owner from the project's Principal Engineer, responsible for its architecture, procurement strategy and automated testing.
+- Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Retired 5,000+ legacy servers, saving millions of yen per month, and mentored a successor to keep it running after handover.
+- Co-owned a 200k+ line internal Python automation framework, leading its maintenance and feature development. Resolved systemic bottlenecks through root-cause analysis of complex failures, improving operational processes for multiple global departments.
 
 #role(
   role: "Associate Infrastructure Engineer",
   dates: [2023/04 -- 2024/12],
 )
-- Engineered and improved various automation pipelines (Python, Bash, Jenkins) to streamline the provisioning and configuration management (Chef Infra) of a 60,000+ server global Bare-Metal-as-a-Service (BMaaS) platform.
-- Refactored the Python-based Chef cookbook delivery system to eliminate race conditions and non-deterministic behavior; reduced daily synchronization time by 12x (6h → 30m) while ensuring data integrity within each environment boundary.
-- Significantly contributed to reducing server provisioning error rates from 30% to 10% by engineering automated firmware upgrades and hardware/network health-check workflows, markedly improving deployment reliability.
+- Built and improved automation pipelines (Python, Bash, Jenkins) for the provisioning and configuration management (Chef Infra) of 60,000+ servers on a global Bare-Metal-as-a-Service (BMaaS) platform.
+- Refactored the Python-based Chef cookbook delivery system to eliminate race conditions, making delivery deterministic and data-consistent within each environment boundary, which also cut daily synchronization time 12x (6h → 30m).
+- Helped cut the server provisioning error rate from 30% to 10% by building automated firmware upgrades and hardware/network health-check workflows.
 
 
 == Education
