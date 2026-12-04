@@ -20,9 +20,9 @@
 
 Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure at scale. Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization makes decisions, moving fast where teams expect it and building consensus first where it matters, to land changes across teams and companies by earning buy-in rather than relying on title.
 
-At Woven by Toyota, drives developer platform work for AD/ADAS monorepos used by 4,000+ developers, from Python toolchains and reproducible offline builds to security remediation and incident response. At Rakuten, automated and standardized operations on a 60,000+ server bare-metal platform and was promoted to Senior in under 3 years.
+At Woven by Toyota, drives developer platform work for AD/ADAS monorepos used by 4,000+ developers, from Python toolchains and reproducible offline builds to security remediation and incident response. At Rakuten, automated and standardized operations on a 60,000+ server bare-metal IaaS platform and was promoted to Senior in under 3 years.
 
-Owns problems end to end, from design and cross-team adoption to long-term maintenance, and builds systems stable enough that others rarely need to touch them. Often takes on the bottleneck problems nobody else owns. Ramps up quickly, whether exploring areas new to the team or catching up on deep specialist topics.
+Owns problems end to end, from design and cross-team adoption to long-term maintenance, and builds systems stable enough that others rarely need to touch them. Often takes on the bottleneck problems nobody else owns. Ramps up quickly, whether exploring areas new to the team or catching up on deep specialist topics. Uses AI when it makes sense, while owning every decision and reviewing all code before it ships.
 
 *Work authorization:* Japan (Engineer visa), Indonesia (citizen) \
 *Latest version of this resume:* #link("https://resume.selubi.tech/en")[https://resume.selubi.tech/en] (English), #link("https://resume.selubi.tech/ja")[https://resume.selubi.tech/ja] (Japanese)
@@ -91,7 +91,7 @@ Owns problems end to end, from design and cross-team adoption to long-term maint
 
 - *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Lifecycle Management (Physical & Logical), On-premises Private Cloud.
 
-- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Developer Tooling.
+- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Infrastructure as Code, Developer Tooling.
 
 - *Programming Languages:* Python and Bash (primary), Ruby, Go, and C++ (working knowledge).
 
