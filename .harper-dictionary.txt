@@ -13,6 +13,7 @@ ETS
 Gakuin
 Gregorius
 Hyogo
+IaaS
 iBT
 JEES
 JLPT
