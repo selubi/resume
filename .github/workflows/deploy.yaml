@@ -1,0 +1,42 @@
+# .github/workflows/deploy.yaml
+# Builds, checks, packages and deploys every resume to Cloudflare on each push to main.
+# Based on the devenv GitHub Actions guide: https://devenv.sh/integrations/github-actions/
+
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  # Manual redeploys. The prod environment only allows main, so other branches are refused.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: prod
+      url: https://resume.selubi.tech
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v32
+      - uses: cachix/cachix-action@v17
+        with:
+          name: devenv
+      - name: Install devenv.sh
+        run: nix profile add nixpkgs#devenv
+
+      # make deploy runs the full build first, so only linted PDFs are ever deployed.
+      - name: Build, check, package and deploy
+        run: devenv shell make deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
