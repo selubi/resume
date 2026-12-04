@@ -6,6 +6,7 @@ Audinate
 AVoIP
 Bazel
 BMaaS
+CD
 devenv
 eMudhra
 ETS
@@ -21,8 +22,10 @@ P4
 pdftotext
 pyenv
 Rakuten
+RHEL
 Sato
 selubi
 SISF
+SME
 TOEIC
 Trilingual

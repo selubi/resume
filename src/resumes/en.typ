@@ -18,12 +18,14 @@
 
 == Summary
 
-Trilingual (JLPT N1/990 TOEIC) Senior Platform \& Infrastructure Engineer with a track record of accelerated promotion, specializing in the architecture of developer platforms and infrastructure at massive scale.
+Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure at scale. Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization makes decisions, moving fast where teams expect it and building consensus first where it matters, to land changes across teams and companies by earning buy-in rather than relying on title.
 
-Proven track record of resolving organizational deadlocks by decoupling software runtimes from infrastructure, unblocking global OS migrations for 4,000+ developers and managing 60,000+ server fleets.
+At Woven by Toyota, drives developer platform work for AD/ADAS monorepos used by 4,000+ developers, from Python toolchains and reproducible offline builds to security remediation and incident response. At Rakuten, automated and standardized operations on a 60,000+ server bare-metal platform and was promoted to Senior in under 3 years.
 
-Highly proficient in Python ecosystem management at scale and infrastructure automation.
-Combines hands-on engineering expertise with the ability to manage complex stakeholders in cross-cultural global teams.
+Owns problems end to end, from design and cross-team adoption to long-term maintenance, and builds systems stable enough that others rarely need to touch them. Often takes on the bottleneck problems nobody else owns. Ramps up quickly, whether exploring areas new to the team or catching up on deep specialist topics.
+
+*Work authorization:* Japan (Engineer visa), Indonesia (citizen) \
+*Latest version of this resume:* #link("https://resume.selubi.tech/en")[https://resume.selubi.tech/en] (English), #link("https://resume.selubi.tech/ja")[https://resume.selubi.tech/ja] (Japanese)
 
 == Work Experience
 
@@ -85,13 +87,13 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 
 == Skills
 
-- *Languages:* English (Near-Native / TOEFL iBT 108), Japanese (Near-Native / JLPT N1), Indonesian (Native).
+- *Languages:* English (Near-Native), Japanese (Near-Native / JLPT N1), Indonesian (Native).
 
-- *Systems & Infrastructure:* Linux, Bare-Metal-as-a-Service (BMaaS), End-to-End Server Management (Physical & Logical), On-premises Private Cloud.
+- *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Lifecycle Management (Physical & Logical), On-premises Private Cloud.
 
-- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, Docker, Developer Tooling.
+- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Developer Tooling.
 
-- *Programming Languages:* Python, Bash, Go, Ruby, C++.
+- *Programming Languages:* Python and Bash (primary), Ruby, Go, and C++ (working knowledge).
 
 == Certifications
 #certification(
@@ -168,5 +170,6 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 == Other Experience
 - Competitive Programming (Green rank at AtCoder, in C++).
 - Audio hobbyist: audio equipment and AVoIP networks.
+- Team event and social activity organizer at Rakuten and Woven by Toyota.
 - AI Program Teaching Assistant: helped students set up development environments and understand API architecture.
 - Mathematics Instructor for a class of 30 international students preparing for university entrance exams.
