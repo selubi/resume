@@ -20,7 +20,7 @@
 
 == Summary
 
-Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure at scale. Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization makes decisions, moving fast where teams expect it and building consensus first where it matters, to land changes across teams and companies by earning buy-in rather than relying on title.
+Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure for internal customers at scale. Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization makes decisions, moving fast where teams expect it and building consensus first where it matters, to land changes across teams and companies by earning buy-in rather than relying on title.
 
 At Woven by Toyota, drives developer platform work for AD/ADAS monorepos used by 4,000+ developers, from Python toolchains and reproducible offline builds to security remediation and incident response. At Rakuten, automated and standardized operations on a 60,000+ server bare-metal IaaS platform and was promoted to Senior in under 3 years.
 
