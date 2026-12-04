@@ -20,11 +20,13 @@
 
 == Summary
 
-Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure for internal customers at scale. Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization makes decisions, moving fast where teams expect it and building consensus first where it matters, to land changes across teams and companies by earning buy-in rather than relying on title.
+Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure for internal customers at scale.
+
+Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization decides, moving fast or building consensus first, and lands changes across teams and companies by earning buy-in rather than relying on title.
 
 At Woven by Toyota, drives developer platform work for AD/ADAS monorepos used by 4,000+ developers, from Python toolchains and reproducible offline builds to security remediation and incident response. At Rakuten, automated and standardized operations on a 60,000+ server bare-metal IaaS platform and was promoted to Senior in under 3 years.
 
-Owns problems end to end, from design and cross-team adoption to long-term maintenance, and builds systems stable enough that others rarely need to touch them. Often takes on the bottleneck problems nobody else owns. Ramps up quickly, whether exploring areas new to the team or catching up on deep specialist topics. Uses AI when it makes sense, while owning every decision and reviewing all code before it ships.
+Owns problems end to end, from design and cross-team adoption to long-term maintenance, and builds systems stable enough that others rarely need to touch them. Often takes on the bottleneck problems nobody else owns. Ramps up quickly, whether exploring areas new to the team or catching up on deep specialist topics. Uses AI when it makes sense, while staying accountable for every decision and reviewing all code before it ships.
 
 *Work authorization:* Japan (Engineer visa), Indonesia (citizen) \
 *Latest version of this resume:* #link("https://resume.selubi.tech/en")[https://resume.selubi.tech/en] (English), #link("https://resume.selubi.tech/ja")[https://resume.selubi.tech/ja] (Japanese)
@@ -120,12 +122,6 @@ Owns problems end to end, from design and cross-team adoption to long-term maint
   name: "TOEIC L&R 990 Points (Perfect Score)",
   date: [2021/11],
   issuer: "ETS",
-)
-
-#certification(
-  name: "Fundamental Information Technology Engineer Examination",
-  date: [2021/03],
-  issuer: "IPA",
 )
 
 #certification(
