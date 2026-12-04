@@ -58,8 +58,8 @@ Combines hands-on engineering expertise with the ability to manage complex stake
   dates: [2025/01 -- 2025/12],
 )
 - Built an isolated hardware lab for pre-purchase benchmarking from scratch. Took over as lead designer and owner from the project's Principal Engineer, responsible for its architecture, procurement strategy and automated testing.
-- Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Retired 5,000+ legacy servers, saving millions of yen per month, and mentored a successor to keep it running after handover.
-- Co-owned a 200k+ line internal Python automation framework, leading its maintenance and feature development. Resolved systemic bottlenecks through root-cause analysis of complex failures, improving operational processes for multiple global departments.
+- Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Retired 5,000+ legacy servers, saving millions of yen per month, and mentored a successor to remove the single point of failure.
+- Co-owned a 200k+ line internal Python automation framework, leading its maintenance and feature development. Resolved systemic bottlenecks through root-cause analysis of complex failures, improving operations across global departments.
 
 #role(
   role: "Associate Infrastructure Engineer",
@@ -67,7 +67,7 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 )
 - Built and improved automation pipelines (Python, Bash, Jenkins) for the provisioning and configuration management (Chef Infra) of 60,000+ servers on a global Bare-Metal-as-a-Service (BMaaS) platform.
 - Refactored the Python-based Chef cookbook delivery system to eliminate race conditions, making delivery deterministic and data-consistent within each environment boundary, which also cut daily synchronization time 12x (6h → 30m).
-- Helped cut the server provisioning error rate from 30% to 10% by building automated firmware upgrades and hardware/network health-check workflows.
+- Helped reduce the server provisioning error rate from 30% to 10% by building automated firmware upgrades and hardware/network health-check workflows.
 
 
 == Education
@@ -80,8 +80,8 @@ Combines hands-on engineering expertise with the ability to manage complex stake
   role: "Bachelor of Engineering in Computer Science and Engineering",
   dates: [2019/04 -- 2023/03],
 )
-- Highest GPA in major (3.88/4.0), full curriculum completed in Japanese.
-- Recipient of multiple merit-based, non-repayable scholarships covering tuition and monthly living stipend (see Honors & Awards).
+- Highest GPA in major (3.88/4.0). Completed the full curriculum in Japanese.
+- Received multiple merit-based, non-repayable scholarships covering tuition and a monthly stipend (see Honors & Awards).
 - First-author research publication as an undergraduate (see Publications).
 - Extracurricular Activities: Culture Festival Preparation Committee, Projection Mapping Club.
 
@@ -91,7 +91,7 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 
 - *Systems & Infrastructure:* Linux, Bare-Metal-as-a-Service (BMaaS), End-to-End Server Management (Physical & Logical), On-premises Private Cloud.
 
-- *Platform & DevOps:* Bazel, Nix, Chef Infra, Ansible, Jenkins, GitHub Actions, Docker, Developer Tooling.
+- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, Docker, Developer Tooling.
 
 - *Programming Languages:* Python, Bash, Go, Ruby, C++.
 
@@ -103,7 +103,7 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 )
 
 #certification(
-  name: "AWS Certified Solutions Architect - Associate",
+  name: "AWS Certified Solutions Architect – Associate",
   date: [2024/03],
   issuer: "Amazon Web Services (AWS)",
 )
@@ -156,19 +156,19 @@ Combines hands-on engineering expertise with the ability to manage complex stake
 )
 
 #certification(
-  name: "Scholarship for highest GPA in academic year",
+  name: "Scholarship for Highest GPA in Academic Year",
   date: [2020 -- 2022],
   issuer: "Kwansei Gakuin University",
 )
 
 #certification(
-  name: "Alumni award for highest GPA in major",
+  name: "Alumni Award for Highest GPA in Major",
   date: [2023],
   issuer: "Kwansei Gakuin University",
 )
 
 == Other Experience
 - Competitive Programming (Green rank at AtCoder, in C++).
-- Dante Certified Level 3, hobbyist for audio equipment and AVoIP routing.
-- AI Program Teaching Assistant: Facilitated student on preparing development environments and understanding API architecture.
-- Mathematics Instructor for a class of international students preparing for university entrance exams (30 people).
+- Audio hobbyist: audio equipment and AVoIP networks.
+- AI Program Teaching Assistant: helped students set up development environments and understand API architecture.
+- Mathematics Instructor for a class of 30 international students preparing for university entrance exams.
