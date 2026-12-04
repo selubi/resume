@@ -86,7 +86,7 @@ Owns problems end to end, from design and cross-team adoption to long-term maint
 )
 - Highest GPA in major (3.88/4.0). Completed the full curriculum in Japanese.
 - Received multiple merit-based, non-repayable scholarships covering tuition and a monthly stipend (see Honors & Awards).
-- First-author research publication as an undergraduate (see Publications).
+- Researched NLP in the Okadome Lab, publishing a first-author paper as an undergraduate (see Publications).
 - Extracurricular Activities: Culture Festival Preparation Committee, Projection Mapping Club.
 
 == Skills

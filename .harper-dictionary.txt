@@ -18,6 +18,7 @@ iBT
 JEES
 JLPT
 Kwansei
+Okadome
 OS
 P4
 pdftotext
