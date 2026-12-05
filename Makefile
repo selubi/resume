@@ -35,6 +35,22 @@ ifeq ($(strip $(REPO_ROOT)),)
 $(error REPO_ROOT is empty or undefined and could not be determined with `git rev-parse --show-toplevel`)
 endif
 
+# Source reference stamped into the PDF footers: "<repo>@<rev>", e.g. github.com/selubi/resume@1a2b3c4.
+
+# Repository, from the origin remote.
+# https://github.com/selubi/resume.git and git@github.com:selubi/resume.git both become github.com/selubi/resume.
+SOURCE_REPO := $(shell git -C $(REPO_ROOT) remote get-url origin 2>/dev/null | sed -E 's#^[a-z+]+://##; s#^[^@/]*@##; s#:#/#; s#\.git$$##')
+
+# Revision. CI builds a clean checkout, so its commit identifies the PDF exactly.
+# Local builds may include uncommitted changes, so they claim no commit and say "local" instead.
+# GitHub Actions always sets CI=true, and devenv shell passes it through:
+# https://docs.github.com/en/actions/reference/workflows-and-actions/variables#default-environment-variables
+# Only the exact value "true" counts. For a commit-stamped build locally: CI=true make rebuild
+CI ?=
+SOURCE_REV := $(if $(filter true,$(CI)),$(shell git -C $(REPO_ROOT) rev-parse --short HEAD),local)
+
+SOURCE_REF := $(SOURCE_REPO)@$(SOURCE_REV)
+
 # Changing devenv.* requires reloading the environment (`direnv reload`, or re-entering `devenv shell`).
 # Building before reloading uses the stale toolchain. Run `make rebuild` to recover.
 ENV_PREREQS := $(MAKEFILE_LIST) devenv.nix devenv.lock devenv.yaml
@@ -69,7 +85,7 @@ ifeq ($(strip $(TYPST_FONT_PATHS)),)
 $(error TYPST_FONT_PATHS is not set. Run inside devenv or set it explicitly)
 endif
 
-TYPST_COMPILE_FLAGS := --root $(REPO_ROOT) --pdf-standard ua-1 --font-path $(TYPST_FONT_PATHS) --ignore-system-fonts --ignore-embedded-fonts
+TYPST_COMPILE_FLAGS := --root $(REPO_ROOT) --pdf-standard ua-1 --font-path $(TYPST_FONT_PATHS) --ignore-system-fonts --ignore-embedded-fonts --input source=$(SOURCE_REF)
 
 HARPER_DICT ?= $(REPO_ROOT)/.harper-dictionary.txt
 

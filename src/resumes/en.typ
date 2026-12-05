@@ -14,6 +14,8 @@
   linkedin: "linkedin.com/in/selubi",
   lang: "en",
   accent-color: rgb("#14213D"),
+  // Set by the build: typst compile --input source=...
+  source: sys.inputs.at("source", default: ""),
 )
 
 == Summary
