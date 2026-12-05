@@ -7,7 +7,9 @@ AVoIP
 Bazel
 BMaaS
 CD
+DCIM
 devenv
+Device42
 eMudhra
 ETS
 Gakuin
