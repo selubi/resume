@@ -12,6 +12,7 @@ The live resume, built and deployed from this repo:
 - **Resume-as-code** written in [Typst](https://typst.app/). Based on the [`basic-resume` template](https://typst.app/universe/package/basic-resume) but heavily modified.
 - **Bilingual resume** in English and Japanese, each with its own typography.
 - **Accessible PDFs** built to the PDF/UA-1 standard, so screen readers and parsers get properly tagged structure.
+- **Traceable PDFs.** Every deployed PDF has the commit it was built from in its footer, so any copy can be traced back to its exact source.
 - **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Local and CI use the exact same environment, no more "works on my machine".
 - **A proper [`Makefile`](./Makefile) build system.** Incremental, parallel and fast. A clean build of both resumes takes ~1 second. Linting is part of the build, and any warning or lint error fails it.
 - **ATS-like check.** Built PDFs are extracted to text with [`pdftotext`](https://poppler.freedesktop.org/), and [`harper`](https://github.com/Automattic/harper) grammar-lints that extracted text, not the source.
@@ -64,4 +65,4 @@ Without direnv, run `devenv shell` every session instead of step 2. Everything w
 
 Everything in this repository is licensed under [MIT](LICENSE), except the resume content. The files in [`src/resumes/`](src/resumes/) and the PDFs built from them are © Gregorius Bryan, all rights reserved.
 
-Feel free to use the template and build setup for your own resume. Just replace the content with yours. A link back to this repo is appreciated, but not required.
+Feel free to use the template and build setup for your own resume. Just replace the content with yours. A link back to this repo is appreciated.

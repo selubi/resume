@@ -35,6 +35,8 @@
   author-font-size: 20pt,
   font-size: 10pt,
   lang: "en",
+  // Shown in the center of the footer.
+  source: "",
   body,
 ) = {
   let title = if title == "" { author + "'s Resume" } else { title }
@@ -80,11 +82,18 @@
   set page(
     margin: 0.5in,
     paper: paper,
-    // Title and page number, e.g. "Gregorius Bryan's Resume        1 / 2"
-    footer: context [
-      #set text(size: 8pt, fill: muted-color)
-      #title #h(1fr) #counter(page).display("1 / 1", both: true)
-    ],
+    // Title, source reference, and page number, e.g.
+    // "Gregorius Bryan's Resume    github.com/selubi/resume@1a2b3c4    1 / 2"
+    // Equal side columns keep the middle centered on the page, however wide the title is.
+    // Plain text, not a link: footers are PDF artifacts, and PDF/UA-1 forbids links in artifacts.
+    footer: context {
+      set text(size: 8pt, fill: muted-color)
+      grid(
+        columns: (1fr, auto, 1fr),
+        align: (left, center, right),
+        title, source, counter(page).display("1 / 1", both: true),
+      )
+    },
   )
 
   // Never break lines inside hyphenated compounds (on-premises, co-owner, Bare-Metal-as-a-Service).
