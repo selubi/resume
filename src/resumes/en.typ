@@ -18,7 +18,7 @@
 
 == Summary
 
-Senior Platform \& Infrastructure Engineer with 4 years of experience building developer platforms and bare-metal infrastructure for internal customers at scale.
+Senior Platform \& Infrastructure Engineer building developer platforms and bare-metal infrastructure for internal customers.
 
 Trilingual in English, Japanese (JLPT N1), and Indonesian, and equally effective in Japanese-majority and fully international teams, across languages, time zones, and working cultures. Adapts to how each organization decides, moving fast or building consensus first, and lands changes across teams and companies by earning buy-in rather than relying on title.
 
