@@ -13,7 +13,7 @@ The live resume, built and deployed from this repo:
 - **Bilingual and localized.** The English and Japanese resumes make the same claims, but each is written for its own readers, not translated line by line. Even the typography follows each language's conventions.
 - **Accessible PDFs** built to the PDF/UA-1 standard, so screen readers and parsers get properly tagged structure.
 - **Traceable PDFs.** Every deployed PDF has the commit it was built from in its footer, so any copy can be traced back to its exact source.
-- **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Wrangler comes from Nix too, so there's no `package.json` or `node_modules`. Local and CI use the exact same environment, no more "works on my machine".
+- **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Local and CI use the exact same environment, no more "works on my machine".
 - **A proper [`Makefile`](./Makefile) build system.** Incremental, parallel and fast. A clean build of both resumes takes ~1 second. Linting is part of the build, and any warning or lint error fails it.
 - **ATS-like check.** Built PDFs are extracted to text with [`pdftotext`](https://poppler.freedesktop.org/), and [`harper`](https://github.com/Automattic/harper) grammar-lints that extracted text, not the source.
 - **Thin, fast CI.** Workflows only set up the environment and run `make`, so CI runs exactly what you run locally. Every PR is built and checked in ~1.5 min, and merges to `main` deploy. No third-party deploy action ever touches the Cloudflare token.
