@@ -83,7 +83,7 @@
     margin: 0.5in,
     paper: paper,
     // Title, source reference, and page number, e.g.
-    // "Gregorius Bryan's Resume    github.com/selubi/resume@1a2b3c4    1 / 2"
+    // "Gregorius Bryan's Resume    https://github.com/selubi/resume/tree/1a2b3c4    1 / 2"
     // Equal side columns keep the middle centered on the page, however wide the title is.
     // Plain text, not a link: footers are PDF artifacts, and PDF/UA-1 forbids links in artifacts.
     footer: context {
