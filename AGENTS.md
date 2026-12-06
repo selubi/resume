@@ -6,7 +6,7 @@ Setup, make targets and the project layout are in the [README](README.md).
 ## Working loop
 
 - Work inside the devenv environment (direnv or `devenv shell`). Tools and fonts come from there.
-- Run `make` after every change. A change is done when it compiles without warnings, Harper finds no lints, and every resume is exactly 2 pages (`pdfinfo out/resumes/*.pdf`).
+- Run `make` after every change. A change is done when it compiles without warnings and Harper finds no lints.
 - Judge layout from the PDF, not the source. Each bullet is a single source line. `pdftotext -layout out/resumes/<lang>.pdf -` shows the line breaks. Avoid a lone word on a bullet's last line, and names split across lines (`GitHub` / `Actions`, `CI/` / `CD`).
 - In a git worktree, devenv's `REPO_ROOT` still points at the main checkout. Build with `make REPO_ROOT=$PWD`.
 
