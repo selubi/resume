@@ -10,7 +10,7 @@ The live resume, built and deployed from this repo:
 ## Features
 
 - **Resume-as-code** written in [Typst](https://typst.app/). Based on the [`basic-resume` template](https://typst.app/universe/package/basic-resume) but heavily modified.
-- **Bilingual resume** in English and Japanese, each with its own typography.
+- **Bilingual and localized.** The English and Japanese resumes make the same claims, but each is written for its own readers, not translated line by line. Even the typography follows each language's conventions.
 - **Accessible PDFs** built to the PDF/UA-1 standard, so screen readers and parsers get properly tagged structure.
 - **Traceable PDFs.** Every deployed PDF has the commit it was built from in its footer, so any copy can be traced back to its exact source.
 - **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Local and CI use the exact same environment, no more "works on my machine".

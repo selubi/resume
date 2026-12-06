@@ -4,10 +4,20 @@
 
 // Additions:
 // - Ability to include promotion within the same institution by #institution \ #role.
-// - Hyphenated compounds are never broken across lines.
+// - Multilingual support: lang-settings holds every language-dependent setting, so each language can be localized in one place.
+// - Japanese localization.
+// - Hyphenated compounds are never broken across lines in English.
+// - Footer with the title, a source reference, and the page number (title and source params).
+// - Grey secondary text (dates, footer), and weight-only hierarchy with no italics, since CJK fonts have none.
+//
+// Changes:
+// - Fonts are set per language in lang-settings, in place of the font param.
+// - A4 paper by default, and accent-color takes a color, not a hex string.
+// - Hyphenation is off.
 //
 // Deletions:
 // - Mentions of orcid, and therefore the need to import science icon pack
+// - Pronouns
 // - Two by two component is dropped in favor of one by two joined with linebreaks
 // - Simplification of section components primitives. There's only #institution, #role, and #certification now
 
@@ -17,6 +27,34 @@
 // Grey for secondary text: dates and the footer.
 // Defined before resume(), which uses it for the footer.
 #let muted-color = luma(100)
+
+// Every language-dependent setting lives here.
+#let lang-settings(lang) = if lang == "ja" {
+  (
+    // Noto Sans CJK JP is Adobe's Source Han Sans under Google's name.
+    // Its Latin glyphs are scaled-up Source Sans 3, not Noto Sans.
+    // https://en.wikipedia.org/wiki/Source_Han_Sans
+    // Listing Source Sans 3 first keeps Latin at its native scale, the same as in English.
+    // Glyphs it lacks (kana, kanji, full-width punctuation) fall back to Noto Sans CJK JP.
+    font: ("Source Sans 3", "Noto Sans CJK JP"),
+    // Japanese can break between almost any two characters, so justified lines stay evenly spaced.
+    justify: true,
+    // A box is not text, so Typst drops its automatic Japanese-Latin spacing around a boxed
+    // compound ("をEnd-to-End設計"). Keep the spacing and accept a rare break at a hyphen.
+    box-compounds: false,
+    comma: "、",
+  )
+} else {
+  (
+    // The same stack as Japanese, so both resumes look alike.
+    font: ("Source Sans 3", "Noto Sans CJK JP"),
+    // English cannot hyphenate here (hyphenate: false, compounds boxed below), so justifying
+    // it squeezes and stretches word gaps unevenly.
+    justify: false,
+    box-compounds: true,
+    comma: ", ",
+  )
+}
 
 #let resume(
   author: "",
@@ -41,35 +79,14 @@
 ) = {
   let title = if title == "" { author + "'s Resume" } else { title }
 
-  // Every language-dependent setting lives here.
-  let lang-settings = if lang == "ja" {
-    (
-      // Japanese can break between almost any two characters, so justified lines stay evenly spaced.
-      justify: true,
-      // A box is not text, so Typst drops its automatic Japanese-Latin spacing around a boxed
-      // compound ("をEnd-to-End設計"). Keep the spacing and accept a rare break at a hyphen.
-      box-compounds: false,
-    )
-  } else {
-    (
-      // English cannot hyphenate here (hyphenate: false, compounds boxed below), so justifying
-      // it squeezes and stretches word gaps unevenly.
-      justify: false,
-      box-compounds: true,
-    )
-  }
+  let settings = lang-settings(lang)
 
   // Sets document metadata
   set document(author: author, title: title)
 
   // Document-wide formatting, including font and margins
   set text(
-    // Noto Sans CJK JP is Adobe's Source Han Sans under Google's name.
-    // Its Latin glyphs are scaled-up Source Sans 3, not Noto Sans.
-    // https://en.wikipedia.org/wiki/Source_Han_Sans
-    // Listing Source Sans 3 first keeps Latin at its native scale in both resumes.
-    // Glyphs it lacks (kana, kanji, full-width punctuation) fall back to Noto Sans CJK JP.
-    font: ("Source Sans 3", "Noto Sans CJK JP"),
+    font: settings.font,
     fallback: false,
     size: font-size,
     lang: lang,
@@ -98,8 +115,8 @@
 
   // Never break lines inside hyphenated compounds (on-premises, co-owner, Bare-Metal-as-a-Service).
   // Text extractors join line-ending hyphens as if they were soft hyphenation, corrupting the word.
-  // Only where lang-settings.box-compounds is set.
-  show regex("[A-Za-z0-9]+(-[A-Za-z0-9]+)+"): it => if lang-settings.box-compounds { box(it) } else { it }
+  // Only where settings.box-compounds is set.
+  show regex("[A-Za-z0-9]+(-[A-Za-z0-9]+)+"): it => if settings.box-compounds { box(it) } else { it }
 
   // Small caps for section titles
   show heading.where(level: 2): it => [
@@ -154,7 +171,7 @@
   )
 
   // Main body.
-  set par(justify: lang-settings.justify)
+  set par(justify: settings.justify)
 
   body
 }
@@ -179,6 +196,6 @@
 )
 
 #let certification(name: "", issuer: "", date: "") = generic-one-by-two(
-  left: [*#name*, #issuer],
+  left: context [*#name*#lang-settings(text.lang).comma#issuer],
   right: text(fill: muted-color, date),
 )
