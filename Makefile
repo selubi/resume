@@ -26,9 +26,18 @@ MAKEFLAGS += --trace
 MAKEFLAGS += --jobs=$(shell nproc)
 MAKEFLAGS += --output-sync=target
 
+# Tools
+GIT ?= git
+TYPST ?= typst
+PDFTOTEXT ?= pdftotext
+WRANGLER ?= wrangler
+WATCH_EXEC ?= watchexec
+HARPER_CLI ?= harper-cli
+DIRENV ?= direnv
+
 # Determine the repo root and exit with an error if it cannot be determined.
 ifndef REPO_ROOT
-REPO_ROOT := $(shell git rev-parse --show-toplevel)
+REPO_ROOT := $(shell $(GIT) rev-parse --show-toplevel)
 endif
 
 ifeq ($(strip $(REPO_ROOT)),)
@@ -43,7 +52,7 @@ endif
 
 # Repository, from the origin remote.
 # https://github.com/selubi/resume.git and git@github.com:selubi/resume.git both become github.com/selubi/resume.
-SOURCE_REPO := $(shell git -C $(REPO_ROOT) remote get-url origin 2>/dev/null | sed -E 's#^[a-z+]+://##; s#^[^@/]*@##; s#:#/#; s#\.git$$##')
+SOURCE_REPO := $(shell $(GIT) -C $(REPO_ROOT) remote get-url origin 2>/dev/null | sed -E 's#^[a-z+]+://##; s#^[^@/]*@##; s#:#/#; s#\.git$$##')
 
 # Revision. CI builds a clean checkout, so its commit identifies the PDF exactly.
 # Local builds may include uncommitted changes, so they claim no commit and say "local" instead.
@@ -51,7 +60,7 @@ SOURCE_REPO := $(shell git -C $(REPO_ROOT) remote get-url origin 2>/dev/null | s
 # https://docs.github.com/en/actions/reference/workflows-and-actions/variables#default-environment-variables
 # Only the exact value "true" counts. For a commit-stamped build locally: CI=true make rebuild
 CI ?=
-SOURCE_REV := $(if $(filter true,$(CI)),$(shell git -C $(REPO_ROOT) rev-parse --short HEAD),local)
+SOURCE_REV := $(if $(filter true,$(CI)),$(shell $(GIT) -C $(REPO_ROOT) rev-parse --short HEAD),local)
 
 SOURCE_REF := https://$(SOURCE_REPO)/tree/$(SOURCE_REV)
 
@@ -64,14 +73,6 @@ ENV_PREREQS := $(MAKEFILE_LIST) devenv.nix devenv.lock devenv.yaml
 SRC_DIR ?= src
 BUILD_DIR ?= out
 DIST_DIR ?= dist
-
-# Tools
-TYPST ?= typst
-PDFTOTEXT ?= pdftotext
-WRANGLER ?= wrangler
-WATCH_EXEC ?= watchexec
-HARPER_CLI ?= harper-cli
-DIRENV ?= direnv
 
 RESUME_SRCS := $(wildcard $(SRC_DIR)/resumes/*.typ)
 RESUME_PDFS := $(RESUME_SRCS:$(SRC_DIR)/%.typ=$(BUILD_DIR)/%.pdf)
