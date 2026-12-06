@@ -4,8 +4,8 @@
 
 // Additions:
 // - Ability to include promotion within the same institution by #institution \ #role.
-// - Multilingual support: lang-settings holds every language-dependent setting (font,
-//   justification, compound boxing, comma). Used for Japanese.
+// - Multilingual support: lang-settings holds every language-dependent setting, so each language can be localized in one place.
+// - Japanese localization.
 // - Hyphenated compounds are never broken across lines in English.
 // - Footer with the title, a source reference, and the page number (title and source params).
 // - Grey secondary text (dates, footer), and weight-only hierarchy with no italics, since CJK fonts have none.
