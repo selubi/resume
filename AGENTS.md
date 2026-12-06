@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Conventions for editing this repo, for humans and coding agents alike.
+Instructions for coding agents working on this repo.
 Setup, make targets and the project layout are in the [README](README.md).
 
 ## Working loop
