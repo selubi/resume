@@ -4,10 +4,20 @@
 
 // Additions:
 // - Ability to include promotion within the same institution by #institution \ #role.
-// - Hyphenated compounds are never broken across lines.
+// - Multilingual support: lang-settings holds every language-dependent setting (font,
+//   justification, compound boxing, comma). Used for Japanese.
+// - Hyphenated compounds are never broken across lines in English.
+// - Footer with the title, a source reference, and the page number (title and source params).
+// - Grey secondary text (dates, footer), and weight-only hierarchy with no italics, since CJK fonts have none.
+//
+// Changes:
+// - Fonts are set per language in lang-settings, in place of the font param.
+// - A4 paper by default, and accent-color takes a color, not a hex string.
+// - Hyphenation is off.
 //
 // Deletions:
 // - Mentions of orcid, and therefore the need to import science icon pack
+// - Pronouns
 // - Two by two component is dropped in favor of one by two joined with linebreaks
 // - Simplification of section components primitives. There's only #institution, #role, and #certification now
 
