@@ -93,9 +93,9 @@ Recognized for owning problems end to end, from design and cross-team adoption t
 
 - *Languages:* English (Near-Native), Japanese (Near-Native / JLPT N1), Indonesian (Native).
 
-- *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Hardware (Racking, Firmware, Health Checks, Benchmarking), Server Lifecycle Management (Physical & Logical), DCIM (Device42), On-premises Private Cloud.
+- *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Hardware (Rack & Stack, Firmware, Health Checks, Benchmarking), Server Lifecycle Management (Physical & Logical), DCIM (Device42), On-premises Private Cloud, Air-Gapped Environments.
 
-- *Platform & DevOps:* Bazel, Python Toolchains & Packaging, Reproducible & Air-Gapped Builds, Nix, Docker, GitHub Actions, Jenkins, CI/CD, Chef Infra, Ansible, Infrastructure as Code (IaC), Incident Response, Developer Tooling.
+- *Platform & DevOps:* Bazel, Python Toolchains & Packaging, Reproducible Builds, Nix, Docker, CI/CD, GitHub Actions, Jenkins, Chef Infra, Ansible, Infrastructure as Code (IaC), Incident Response, Developer Tooling.
 
 - *Programming Languages:* Python and Bash (primary), Ruby and C++ (working knowledge).
 

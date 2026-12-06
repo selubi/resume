@@ -93,11 +93,11 @@
 
 - *言語:* 英語（ネイティブに近いレベル）、日本語（ネイティブに近いレベル／JLPT N1）、インドネシア語（母語）
 
-- *システム＆インフラ:* Linux（Debian系・RHEL系）、ネットワーク、Bare-Metal-as-a-Service（BMaaS）、サーバー機器（ラック搭載、ファームウェア、ヘルスチェック、ベンチマーク）、サーバーライフサイクル管理（物理・論理）、DCIM（Device42）、オンプレミス・プライベートクラウド
+- *システム＆インフラ:* Linux（Debian系・RHEL系）、ネットワーク、Bare-Metal-as-a-Service（BMaaS）、サーバー機器（物理設置、ファームウェア、ヘルスチェック、ベンチマーク）、サーバーライフサイクル管理（物理・論理）、DCIM（Device42）、オンプレミス・プライベートクラウド、閉域環境
 
-- *プラットフォーム＆DevOps:* Bazel、Pythonツールチェーン・パッケージング、再現可能なビルド、閉域環境でのビルド、Nix、Docker、GitHub Actions、Jenkins、CI/CD、Chef Infra、Ansible、Infrastructure as Code（IaC）、インシデント対応、開発者向けツール
+- *プラットフォーム＆DevOps:* Bazel、Pythonツールチェーン・パッケージング、再現可能なビルド、Nix、Docker、Jenkins、GitHub Actions、CI/CD、Chef Infra、Ansible、Infrastructure as Code（IaC）、インシデント対応、開発者向けツール
 
-- *プログラミング言語:* Python、Bash（主に使用）／Ruby、C++（使用経験あり）
+- *プログラミング言語:* Python、Bash（業務で常用）／Ruby、C++（使用経験あり）
 
 == 資格
 #certification(
