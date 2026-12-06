@@ -95,7 +95,7 @@ Recognized for owning problems end to end, from design and cross-team adoption t
 
 - *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Lifecycle Management (Physical & Logical), DCIM (Device42), On-premises Private Cloud.
 
-- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Infrastructure as Code, Developer Tooling.
+- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Infrastructure as Code (IaC), Developer Tooling.
 
 - *Programming Languages:* Python and Bash (primary), Ruby, Go, and C++ (working knowledge).
 

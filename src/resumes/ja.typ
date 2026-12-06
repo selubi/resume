@@ -28,8 +28,8 @@
 
 設計からチーム横断の導入、長期的な保守まで、オーナーシップを持って一気通貫で担う姿勢が評価されてきました。構築したシステムは、周囲がほとんど手を入れずに済むほど安定稼働しています。ボトルネックでありながら誰も拾わないボールを、手を挙げて拾ってきました。チームにとって前例のない領域でも、高度な専門分野でも、短期間で習得し成果につなげてきました。AIは使いどころを見極めて活用しています。最終的な判断と責任は自分が持ち、生成されたコードはリリース前に必ず自らレビューしています。
 
-*就労資格：*日本（在留資格：技術・人文知識・国際業務）、インドネシア（国籍保有） \
-*本職務経歴書の最新版：*#link("https://resume.selubi.tech/ja")[https://resume.selubi.tech/ja]（日本語）、#link("https://resume.selubi.tech/en")[https://resume.selubi.tech/en]（英語）
+*就労資格:* 日本（在留資格: 技術・人文知識・国際業務）、インドネシア（国籍保有） \
+*本職務経歴書の最新版:* #link("https://resume.selubi.tech/ja")[https://resume.selubi.tech/ja]（日本語）、#link("https://resume.selubi.tech/en")[https://resume.selubi.tech/en]（英語）
 
 == 職歴
 
@@ -87,17 +87,17 @@
 - 学科内で成績最優秀（GPA 3.88/4.0）。全課程を日本語で修了。
 - 学費と月々の生活費を賄う、成績に基づく給付型奨学金を複数受給（受賞履歴参照）。
 - 岡留研究室にて自然言語処理（NLP）を研究し、学部在学中に筆頭著者として学術論文を発表（学術論文参照）。
-- 課外活動：大学祭総部、プロジェクションマッピング
+- 課外活動: 大学祭総部、プロジェクションマッピング
 
 == スキル
 
-- *言語：*英語（ネイティブに近いレベル）、日本語（ネイティブに近いレベル／JLPT N1）、インドネシア語（母語）
+- *言語:* 英語（ネイティブに近いレベル）、日本語（ネイティブに近いレベル／JLPT N1）、インドネシア語（母語）
 
-- *システム＆インフラ：*Linux（Debian系・RHEL系）、ネットワーク、Bare-Metal-as-a-Service（BMaaS）、サーバーライフサイクル管理（物理・論理）、DCIM（Device42）、オンプレミス・プライベートクラウド
+- *システム＆インフラ:* Linux（Debian系・RHEL系）、ネットワーク、Bare-Metal-as-a-Service（BMaaS）、サーバーライフサイクル管理（物理・論理）、DCIM（Device42）、オンプレミス・プライベートクラウド
 
-- *プラットフォーム＆DevOps：*Bazel、Nix、pyenv、Chef Infra、Ansible、Jenkins、GitHub Actions、CI/CD、Docker、Infrastructure as Code、開発者向けツール
+- *プラットフォーム＆DevOps:* Bazel、Nix、pyenv、Chef Infra、Ansible、Jenkins、GitHub Actions、CI/CD、Docker、Infrastructure as Code（IaC）、開発者向けツール
 
-- *プログラミング言語：*Python、Bash（主に使用）／Ruby、Go、C++（使用経験あり）
+- *プログラミング言語:* Python、Bash（主に使用）／Ruby、Go、C++（使用経験あり）
 
 == 資格
 #certification(

@@ -16,6 +16,7 @@ Gakuin
 Gregorius
 Hyogo
 IaaS
+IaC
 iBT
 JEES
 JLPT
