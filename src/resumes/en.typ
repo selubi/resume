@@ -64,7 +64,7 @@ Recognized for owning problems end to end, from design and cross-team adoption t
 - Built a hardware lab for pre-purchase benchmarking from scratch, with its own network, provisioning, and tooling independent of production. Took over as lead designer and owner from the project's Principal Engineer, responsible for its architecture, procurement strategy, and automated testing.
 - Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Secured cross-team agreement on serial numbers as the key linking physical (Device42) and logical (in-house) inventories, and automated candidate ranking through ordered safety gates.
 - Retired 5,000+ legacy servers (3,000+ personally, 2,000+ by a successor I trained), saving millions of yen per month and removing the single point of failure.
-- Refactored the pipeline that syncs Chef cookbooks from source control to Chef servers across all availability zones (AZs), eliminating race conditions. Delivery became deterministic and data-consistent within each environment boundary, and daily synchronization time dropped 12x (6h → 30m).
+- Refactored the pipeline that syncs Chef cookbooks from source control to Chef servers across all availability zones (AZs), eliminating race conditions. Syncs became deterministic and data-consistent within each environment boundary, and daily sync time dropped 12x (6h → 30m).
 
 #role(
   role: "Associate Infrastructure Engineer",
@@ -81,7 +81,7 @@ Recognized for owning problems end to end, from design and cross-team adoption t
   location: "Hyogo, Japan",
 )\
 #role(
-  role: "Bachelor of Engineering in Computer Science and Engineering",
+  role: "Bachelor of Engineering in Human System Interaction (Computer Science-based)",
   dates: [2019/04 -- 2023/03],
 )
 - Highest GPA in major (3.88/4.0). Completed the full curriculum in Japanese.
