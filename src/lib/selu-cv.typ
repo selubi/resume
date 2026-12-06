@@ -18,6 +18,26 @@
 // Defined before resume(), which uses it for the footer.
 #let muted-color = luma(100)
 
+// Every language-dependent setting lives here.
+#let lang-settings(lang) = if lang == "ja" {
+  (
+    // Japanese can break between almost any two characters, so justified lines stay evenly spaced.
+    justify: true,
+    // A box is not text, so Typst drops its automatic Japanese-Latin spacing around a boxed
+    // compound ("をEnd-to-End設計"). Keep the spacing and accept a rare break at a hyphen.
+    box-compounds: false,
+    comma: "、",
+  )
+} else {
+  (
+    // English cannot hyphenate here (hyphenate: false, compounds boxed below), so justifying
+    // it squeezes and stretches word gaps unevenly.
+    justify: false,
+    box-compounds: true,
+    comma: ", ",
+  )
+}
+
 #let resume(
   author: "",
   // PDF metadata title. Defaults to "<author>'s Resume".
@@ -41,23 +61,7 @@
 ) = {
   let title = if title == "" { author + "'s Resume" } else { title }
 
-  // Every language-dependent setting lives here.
-  let lang-settings = if lang == "ja" {
-    (
-      // Japanese can break between almost any two characters, so justified lines stay evenly spaced.
-      justify: true,
-      // A box is not text, so Typst drops its automatic Japanese-Latin spacing around a boxed
-      // compound ("をEnd-to-End設計"). Keep the spacing and accept a rare break at a hyphen.
-      box-compounds: false,
-    )
-  } else {
-    (
-      // English cannot hyphenate here (hyphenate: false, compounds boxed below), so justifying
-      // it squeezes and stretches word gaps unevenly.
-      justify: false,
-      box-compounds: true,
-    )
-  }
+  let settings = lang-settings(lang)
 
   // Sets document metadata
   set document(author: author, title: title)
@@ -98,8 +102,8 @@
 
   // Never break lines inside hyphenated compounds (on-premises, co-owner, Bare-Metal-as-a-Service).
   // Text extractors join line-ending hyphens as if they were soft hyphenation, corrupting the word.
-  // Only where lang-settings.box-compounds is set.
-  show regex("[A-Za-z0-9]+(-[A-Za-z0-9]+)+"): it => if lang-settings.box-compounds { box(it) } else { it }
+  // Only where settings.box-compounds is set.
+  show regex("[A-Za-z0-9]+(-[A-Za-z0-9]+)+"): it => if settings.box-compounds { box(it) } else { it }
 
   // Small caps for section titles
   show heading.where(level: 2): it => [
@@ -154,7 +158,7 @@
   )
 
   // Main body.
-  set par(justify: lang-settings.justify)
+  set par(justify: settings.justify)
 
   body
 }
@@ -179,6 +183,6 @@
 )
 
 #let certification(name: "", issuer: "", date: "") = generic-one-by-two(
-  left: [*#name*, #issuer],
+  left: context [*#name*#lang-settings(text.lang).comma#issuer],
   right: text(fill: muted-color, date),
 )
