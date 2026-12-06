@@ -16,7 +16,7 @@ The live resume, built and deployed from this repo:
 - **Reproducible development environment** with [devenv](https://devenv.sh/) and [Nix](https://nixos.org/). Tools and even fonts are pinned. Local and CI use the exact same environment, no more "works on my machine".
 - **A proper [`Makefile`](./Makefile) build system.** Incremental, parallel and fast. A clean build of both resumes takes ~1 second. Linting is part of the build, and any warning or lint error fails it.
 - **ATS-like check.** Built PDFs are extracted to text with [`pdftotext`](https://poppler.freedesktop.org/), and [`harper`](https://github.com/Automattic/harper) grammar-lints that extracted text, not the source.
-- **Thin, fast CI.** Workflows only set up the environment and run `make`, so CI runs exactly what you run locally. Every PR is built and checked in ~1.5 min, and merges to `main` deploy. No third-party deploy action ever touches the Cloudflare token.
+- **Thin, fast CI.** Workflows only set up the environment and run `make`, so CI runs exactly what you run locally. Every PR is built and checked in ~1.5 min, and merges to `main` deploy.
 - **Deployed to Cloudflare** with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). Short URLs that always serve the latest version, and downloads save with a proper file name. Blazing fast edge delivery.
 
 ## But why?
