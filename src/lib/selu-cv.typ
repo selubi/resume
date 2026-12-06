@@ -21,6 +21,12 @@
 // Every language-dependent setting lives here.
 #let lang-settings(lang) = if lang == "ja" {
   (
+    // Noto Sans CJK JP is Adobe's Source Han Sans under Google's name.
+    // Its Latin glyphs are scaled-up Source Sans 3, not Noto Sans.
+    // https://en.wikipedia.org/wiki/Source_Han_Sans
+    // Listing Source Sans 3 first keeps Latin at its native scale, the same as in English.
+    // Glyphs it lacks (kana, kanji, full-width punctuation) fall back to Noto Sans CJK JP.
+    font: ("Source Sans 3", "Noto Sans CJK JP"),
     // Japanese can break between almost any two characters, so justified lines stay evenly spaced.
     justify: true,
     // A box is not text, so Typst drops its automatic Japanese-Latin spacing around a boxed
@@ -30,6 +36,8 @@
   )
 } else {
   (
+    // The same stack as Japanese, so both resumes look alike.
+    font: ("Source Sans 3", "Noto Sans CJK JP"),
     // English cannot hyphenate here (hyphenate: false, compounds boxed below), so justifying
     // it squeezes and stretches word gaps unevenly.
     justify: false,
@@ -68,12 +76,7 @@
 
   // Document-wide formatting, including font and margins
   set text(
-    // Noto Sans CJK JP is Adobe's Source Han Sans under Google's name.
-    // Its Latin glyphs are scaled-up Source Sans 3, not Noto Sans.
-    // https://en.wikipedia.org/wiki/Source_Han_Sans
-    // Listing Source Sans 3 first keeps Latin at its native scale in both resumes.
-    // Glyphs it lacks (kana, kanji, full-width punctuation) fall back to Noto Sans CJK JP.
-    font: ("Source Sans 3", "Noto Sans CJK JP"),
+    font: settings.font,
     fallback: false,
     size: font-size,
     lang: lang,
