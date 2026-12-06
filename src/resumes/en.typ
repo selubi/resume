@@ -62,16 +62,16 @@ Recognized for owning problems end to end, from design and cross-team adoption t
   dates: [2025/01 -- 2025/12],
 )
 - Built a hardware lab for pre-purchase benchmarking from scratch, with its own network, provisioning, and tooling independent of production. Took over as lead designer and owner from the project's Principal Engineer, responsible for its architecture, procurement strategy, and automated testing.
-- Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Secured cross-team agreement on serial numbers as the key linking physical (Device42) and logical (in-house) inventories, and automated candidate ranking through ordered, chassis-level safety gates.
+- Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Secured cross-team agreement on serial numbers as the key linking physical (Device42) and logical (in-house) inventories, and automated candidate ranking through ordered safety gates.
 - Retired 5,000+ legacy servers (3,000+ personally, 2,000+ by a successor I trained), saving millions of yen per month and removing the single point of failure.
-- Refactored the Python-based Chef cookbook delivery system to eliminate race conditions, making delivery deterministic and data-consistent within each environment boundary, which also cut daily synchronization time 12x (6h → 30m).
+- Refactored the pipeline that syncs Chef cookbooks from source control to Chef servers across all availability zones (AZs), eliminating race conditions. Delivery became deterministic and data-consistent within each environment boundary, and daily synchronization time dropped 12x (6h → 30m).
 
 #role(
   role: "Associate Infrastructure Engineer",
   dates: [2023/04 -- 2024/12],
 )
-- Rebuilt the recycle process that vets customer-returned servers before reuse as an extensible pipeline, prompted by a known SSD firmware defect affecting the fleet. Added automated firmware upgrades and hardware/network health checks, helping cut the org-wide provisioning error rate from 30% to 10%.
-- Co-owned the 200k+ line Python automation codebase that runs on Jenkins and orchestrates the in-house provisioning system, Chef Infra, and other components across 60,000+ servers on a global bare-metal platform, from availability-zone build-outs to server decommissioning.
+- Rebuilt the recycle process, which vets customer-returned servers before reuse, as an extensible pipeline, prompted by a known SSD firmware defect affecting the fleet. Added automated firmware upgrades and hardware/network health checks, helping cut the org-wide provisioning error rate from 30% to 10%.
+- Co-owned the 200k+ line Python automation codebase that runs on Jenkins and orchestrates the in-house provisioning system, Chef Infra, and other components across 60,000+ servers on a global bare-metal platform, from AZ build-outs to server decommissioning.
 
 
 == Education
@@ -93,11 +93,11 @@ Recognized for owning problems end to end, from design and cross-team adoption t
 
 - *Languages:* English (Near-Native), Japanese (Near-Native / JLPT N1), Indonesian (Native).
 
-- *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Lifecycle Management (Physical & Logical), DCIM (Device42), On-premises Private Cloud.
+- *Systems & Infrastructure:* Linux (Debian and RHEL families), Networking, Bare-Metal-as-a-Service (BMaaS), Server Hardware (Racking, Firmware, Health Checks, Benchmarking), Server Lifecycle Management (Physical & Logical), DCIM (Device42), On-premises Private Cloud.
 
-- *Platform & DevOps:* Bazel, Nix, pyenv, Chef Infra, Ansible, Jenkins, GitHub Actions, CI/CD, Docker, Infrastructure as Code (IaC), Developer Tooling.
+- *Platform & DevOps:* Bazel, Python Toolchains & Packaging, Reproducible & Air-Gapped Builds, Nix, Docker, GitHub Actions, Jenkins, CI/CD, Chef Infra, Ansible, Infrastructure as Code (IaC), Incident Response, Developer Tooling.
 
-- *Programming Languages:* Python and Bash (primary), Ruby, Go, and C++ (working knowledge).
+- *Programming Languages:* Python and Bash (primary), Ruby and C++ (working knowledge).
 
 == Certifications
 #certification(
@@ -167,7 +167,7 @@ Recognized for owning problems end to end, from design and cross-team adoption t
 
 == Other Experience
 - Competitive Programming (Green rank at AtCoder, in C++).
-- Audio hobbyist: audio equipment and AVoIP networks.
+- Audio hobbyist: equipment and AVoIP networks.
 - Team event and social activity organizer at Rakuten and Woven by Toyota.
 - AI Program Teaching Assistant: helped students set up development environments and understand API architecture.
 - Mathematics Instructor for a class of 30 international students preparing for university entrance exams.
