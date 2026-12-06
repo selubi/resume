@@ -35,7 +35,11 @@ ifeq ($(strip $(REPO_ROOT)),)
 $(error REPO_ROOT is empty or undefined and could not be determined with `git rev-parse --show-toplevel`)
 endif
 
-# Source reference stamped into the PDF footers: "<repo>@<rev>", e.g. github.com/selubi/resume@1a2b3c4.
+# Source reference stamped into the PDF footers: the repository at that revision,
+# e.g. https://github.com/selubi/resume/tree/1a2b3c4.
+# Keep the full https:// URL: harper skips URLs, but spell-checks a bare sha.
+# The shorter "<repo>@<rev>" was tried and broke lint: an "@" anywhere after a URL
+# makes harper stop recognizing that URL, so the resume's own links got flagged.
 
 # Repository, from the origin remote.
 # https://github.com/selubi/resume.git and git@github.com:selubi/resume.git both become github.com/selubi/resume.
@@ -49,7 +53,7 @@ SOURCE_REPO := $(shell git -C $(REPO_ROOT) remote get-url origin 2>/dev/null | s
 CI ?=
 SOURCE_REV := $(if $(filter true,$(CI)),$(shell git -C $(REPO_ROOT) rev-parse --short HEAD),local)
 
-SOURCE_REF := $(SOURCE_REPO)@$(SOURCE_REV)
+SOURCE_REF := https://$(SOURCE_REPO)/tree/$(SOURCE_REV)
 
 # Changing devenv.* requires reloading the environment (`direnv reload`, or re-entering `devenv shell`).
 # Building before reloading uses the stale toolchain. Run `make rebuild` to recover.
