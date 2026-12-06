@@ -59,7 +59,7 @@ Without direnv, run `devenv shell` every session instead of step 2. Everything w
 - [`src/lib/selu-cv.typ`](src/lib/selu-cv.typ) - the template.
 - [`src/static/`](src/static/) - redirects and headers for Cloudflare. Copied directly to `dist/` on every build.
 - [`.harper-dictionary.txt`](.harper-dictionary.txt) - words the lint should accept, such as names.
-- [`AGENTS.md`](AGENTS.md) - conventions for editing this repo, for humans and coding agents. [`CLAUDE.md`](CLAUDE.md) points Claude Code to it.
+- [`AGENTS.md`](AGENTS.md) - conventions for editing this repo, for humans and coding agents.
 - `out/` and `dist/` - build output, git-ignored. `out/` holds intermediate files (PDFs, extracted text, lint results), and `dist/` is exactly what gets deployed. `dist/` only updates when the lint passes, so preview the PDFs at `out/resumes/*.pdf` while editing.
 
 ## License
