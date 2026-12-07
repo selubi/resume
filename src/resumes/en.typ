@@ -41,10 +41,10 @@ Recognized for owning problems end to end, from scoping ambiguous requests to de
   role: "Platform Engineer (Contract)",
   dates: [2026/01 -- Present],
 )
-- Architected a Python interpreter resolution policy for AD/ADAS monorepos (Bazel, Poetry, ad-hoc scripts) used by 4,000+ developers across Toyota group companies. Decoupled Python from the OS lifecycle, resolving a 6+ month Python blocker on an OS migration, within 4 months of joining. Implemented the policy and shipped it to production with sign-off from code owners across companies, baking pinned pyenv interpreters into CI and development images, exposed to Bazel through a custom Python toolchain, so developers needed no workflow changes.
-- Designed and built an offline build workflow to meet compliance requirements, so release builds can be archived and reproduced with no network access on multi-million-line, long-lived Bazel monorepos where native vendoring was unavailable. Published as the official procedure.
-- Remediated the industry-wide eMudhra CA compromise across container images for 2 automotive SoC-based platforms, as the Python ecosystem subject-matter expert. Purged the affected trust anchors from every pip installation and bundled CA certificate file, added an image-build security check that blocks regressions, and reviewed fixes for Docker and other tooling.
-- Established the team's incident response process as a lightweight implementation of the existing organization-wide Arene standard, with minimal-input reporting and a combined live-report and postmortem template that makes incident work visible. Approved for the 18-person team and became the basis of its current process.
+- Architected a Python interpreter resolution policy for AD/ADAS monorepos (Bazel, Poetry, ad-hoc scripts) used by 4,000+ developers across Toyota group companies. Within 4 months of joining, resolved a long-standing OS-migration blocker by decoupling Python from the OS lifecycle. Implemented the policy and shipped it to production with sign-off from code owners across companies. Baked pinned interpreters into CI and development images and exposed them to Bazel through a custom Python toolchain, so developers needed no workflow changes.
+- Designed and built an offline build workflow that lets release builds be archived and reproduced with no network access, as compliance requires. Works on multi-million-line, long-lived Bazel monorepos where built-in Bazel vendoring wasn't an option. Published as the official procedure.
+- Remediated the industry-wide eMudhra CA compromise across container images for automotive SoC-based platforms, as the Python ecosystem subject-matter expert. Tracked down every CA bundle that Python tooling ships separately from the OS trust store, which OS-level fixes miss, and removed the compromised CA from them. Added an image-build security check that blocks regressions, and reviewed fixes for Docker and other tooling.
+- Defined a lightweight incident response process for the \~20-person team, implementing the existing organization-wide Arene standard. Minimal-input reporting and a combined live-report and postmortem template make incident work visible. Approved and adopted as the basis of the team's current process.
 
 #institution(
   institution: "Rakuten Group, Inc.",
@@ -63,7 +63,7 @@ Recognized for owning problems end to end, from scoping ambiguous requests to de
 )
 - Built a hardware lab for pre-purchase benchmarking from scratch, with its own network, provisioning, and tooling independent of production. Took over as lead designer and owner from the project's Principal Engineer, responsible for its architecture, procurement strategy, and automated testing.
 - Designed and implemented the end-to-end server decommissioning workflow, which became the organization's standard process. Secured cross-team agreement on serial numbers as the key linking physical (Device42) and logical (in-house) inventories, and automated candidate ranking through ordered safety gates.
-- Retired 5,000+ legacy servers (3,000+ personally, 2,000+ by a successor I trained), saving millions of yen per month and removing the single point of failure.
+- Retired 3,000+ legacy servers personally, then trained a successor who retired 2,000+ more (5,000+ total), saving millions of yen per month and removing the single point of failure.
 - Refactored the pipeline that syncs Chef cookbooks from source control to Chef servers across all availability zones (AZs), eliminating race conditions. Syncs became deterministic and data-consistent within each environment boundary, and daily sync time dropped 12x (6h → 30m).
 
 #role(
